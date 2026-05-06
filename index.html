@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sumithra | Portfolio</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f8fafc;
+      color:#0f172a;
+      line-height:1.6;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      left:0;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid #e2e8f0;
+      z-index:1000;
+    }
+
+    nav h1{
+      color:#0ea5e9;
+      font-size:28px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      color:#0f172a;
+      transition:0.3s;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    nav ul li a:hover{
+      color:#0ea5e9;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:120px 8%;
+      gap:60px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:300px;
+    }
+
+    .hero-text h2{
+      font-size:20px;
+      color:#64748b;
+    }
+
+    .hero-text h1{
+      font-size:60px;
+      margin:10px 0;
+    }
+
+    .hero-text h3{
+      font-size:28px;
+      color:#0ea5e9;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      max-width:600px;
+      color:#475569;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 28px;
+      background:#0ea5e9;
+      color:white;
+      border-radius:8px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      background:#0284c7;
+    }
+
+    .hero-img{
+      flex:1;
+      text-align:center;
+      min-width:300px;
+    }
+
+    .hero-img img{
+        width:320px;
+        height:320px;
+        border-radius:50%;
+        object-fit:contain;
+        border:6px solid #0ea5e9;
+        background:white;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:40px;
+      color:#0ea5e9;
+    }
+
+    /* ABOUT */
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .about div{
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    /* SKILLS */
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+    }
+
+    .skill{
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      text-align:center;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .skill:hover{
+      transform:translateY(-5px);
+    }
+
+    /* PROJECTS */
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .project{
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .project:hover{
+      transform:translateY(-5px);
+    }
+
+    .project img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+    }
+
+    .project-content{
+      padding:20px;
+    }
+
+    .project-content h3{
+      margin-bottom:10px;
+      color:#0ea5e9;
+    }
+
+    .project-content p{
+      color:#475569;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact form{
+      max-width:600px;
+      margin:auto;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .contact input,
+    .contact textarea{
+      padding:15px;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+      background:white;
+      color:#0f172a;
+      outline:none;
+      font-size:16px;
+    }
+
+    .contact-info{
+      margin-top:50px;
+    }
+
+    .contact-info h3{
+      color:#0ea5e9;
+      margin-bottom:5px;
+    }
+
+    .contact-info p{
+      margin-bottom:20px;
+      color:#475569;
+    }
+
+    .social-links{
+      margin-top:20px;
+    }
+
+    .social-links a{
+      margin:0 10px;
+      color:#0ea5e9;
+      font-weight:bold;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:white;
+      color:#64748b;
+      border-top:1px solid #e2e8f0;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero-text h1{
+        font-size:45px;
+      }
+
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero-img img{
+        width:250px;
+        height:250px;
+      }
+
+      .hero-text h1{
+        font-size:38px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <h1>Sumithra</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+
+      <h2>Hello, I'm</h2>
+
+      <h1>Sumithra Anakala</h1>
+
+      <h3 id="typing"></h3>
+
+      <p>
+        Passionate BTech student and aspiring full-stack developer.
+        I build clean, modern, responsive and user-friendly websites
+        with elegant UI and smooth experience.
+      </p>
+
+      <a href="#contact" class="btn">Contact Me</a>
+
+    </div>
+
+    <div class="hero-img">
+      <img src="s.jpeg" alt="Profile">
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="section-title">
+      <h2>About Me</h2>
+    </div>
+
+    <div class="about">
+
+      <div>
+
+        <h3>Who I Am</h3>
+
+        <br>
+
+        <p>
+          I am a passionate web developer and BTech student who enjoys creating beautiful,
+          responsive and interactive websites. I love learning new technologies and improving
+          my development skills every day.
+        </p>
+
+      </div>
+
+      <div>
+
+        <h3>Education & Interests</h3>
+
+        <br>
+
+        <p>
+          BTech Student in CSE(AIML) <br><br>
+
+          Interested In:
+          <br><br>
+
+          • Full Stack Development <br>
+          • Java Programming <br>
+          • UI/UX Design <br>
+          • AI & Big Data <br>
+          • Web Development
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <div class="section-title">
+      <h2>Skills</h2>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill">
+        <h3>HTML5</h3>
+      </div>
+
+      <div class="skill">
+        <h3>CSS3</h3>
+      </div>
+
+      <div class="skill">
+        <h3>JavaScript</h3>
+      </div>
+
+      <div class="skill">
+        <h3>Java</h3>
+      </div>
+
+      <div class="skill">
+        <h3>SQL</h3>
+      </div>
+
+      <div class="skill">
+        <h3>GitHub</h3>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <div class="section-title">
+      <h2>Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project">
+
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Project">
+
+        <div class="project-content">
+
+          <h3>Portfolio Website</h3>
+
+          <p>
+            A responsive personal portfolio website using HTML, CSS and JavaScript.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="project">
+
+        <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4" alt="Project">
+
+        <div class="project-content">
+
+          <h3>Hotel Booking System</h3>
+
+          <p>
+            Full stack Java based hotel room booking and management system project.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="project">
+
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" alt="Project">
+
+        <div class="project-content">
+
+          <h3>AI Data Analysis</h3>
+
+          <p>
+            Big Data and AI based analytics project for smart systems.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="section-title">
+      <h2>Contact Me</h2>
+    </div>
+
+    <div class="contact">
+
+      <form id="contactForm">
+
+        <input type="text" placeholder="Your Name" required>
+
+        <input type="email" placeholder="Your Email" required>
+
+        <textarea rows="6" placeholder="Your Message"></textarea>
+
+        <button class="btn">Send Message</button>
+
+      </form>
+
+      <div class="contact-info">
+
+        <h3>Email</h3>
+        <p>sumithraanakala@gmail.com</p>
+
+        <h3>Phone</h3>
+        <p>+91 8555002188</p>
+
+        <h3>Location</h3>
+        <p>Andhra Pradesh,Tirupathi, India</p>
+
+        <div class="social-links">
+
+          <a href="https://github.com/sumithraanakala/ANAKALA-SUMITHRA" target="_blank">GitHub</a>
+
+          <a href="https://www.linkedin.com/in/anakala-sumithra-29ab98382/?isSelfProfile=true" target="_blank">LinkedIn</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>© 2026 Yashuu Portfolio | All Rights Reserved</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // Typing Animation
+
+    const typing = document.getElementById("typing");
+
+    const words = [
+      "Full Stack Developer",
+      "Web Designer",
+      "Java Programmer",
+      "BTech Student"
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let currentWord = "";
+    let isDeleting = false;
+
+    function typeEffect(){
+
+      currentWord = words[wordIndex];
+
+      if(!isDeleting){
+        typing.textContent = currentWord.substring(0, charIndex++);
+      }
+      else{
+        typing.textContent = currentWord.substring(0, charIndex--);
+      }
+
+      if(charIndex === currentWord.length + 1){
+
+        isDeleting = true;
+
+        setTimeout(typeEffect, 1000);
+
+        return;
+
+      }
+
+      if(charIndex === 0){
+
+        isDeleting = false;
+
+        wordIndex = (wordIndex + 1) % words.length;
+
+      }
+
+      setTimeout(typeEffect, isDeleting ? 50 : 100);
+
+    }
+
+    typeEffect();
+
+    // Contact Form Alert
+
+    document.getElementById("contactForm")
+    .addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      alert("Message Sent Successfully!");
+
+    });
+
+  </script>
+
+</body>
+</html>
